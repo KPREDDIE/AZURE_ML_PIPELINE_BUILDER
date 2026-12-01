@@ -1,0 +1,228 @@
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:42:08 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Desktop 4.100.1 (247138)
+ Engine:
+  Version:          29.9.3
+  API version:      1.56 (minimum version 1.40)
+  Go version:       go1.26.10
+  Git commit:       70efc0e
+  Built:            Tue Nov  3 21:41:42 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 381B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 91B 0.0s done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 ...
+
+#5 [1/6] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#5 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#5 DONE 0.2s
+
+#4 [internal] load build context
+#4 transferring context: 157.71kB 0.6s done
+#4 DONE 0.6s
+
+#5 [1/6] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 2.3s done
+#5 DONE 2.5s
+
+#5 [1/6] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#5 extracting sha256:0a69011ed158588d2bf9488e89d3d989cc15d52fd68278803ba5dc62d6497a9a
+#5 extracting sha256:0a69011ed158588d2bf9488e89d3d989cc15d52fd68278803ba5dc62d6497a9a 0.3s done
+#5 DONE 2.8s
+
+#5 [1/6] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#5 extracting sha256:3b257888febeb496f2539820ae69d5eb2e09f90322d9aba63200a05876f73593
+#5 extracting sha256:3b257888febeb496f2539820ae69d5eb2e09f90322d9aba63200a05876f73593 1.2s done
+#5 DONE 4.0s
+
+#5 [1/6] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#5 extracting sha256:c088b11f575c53e71a48f8de0cfa600db1494dca79ea344a688fef8f5db5adde 0.1s done
+#5 DONE 4.0s
+
+#6 [2/6] WORKDIR /app
+#6 DONE 2.7s
+
+#7 [3/6] COPY src/inference/requirements.txt .
+#7 DONE 0.1s
+
+#8 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#8 3.204 Collecting numpy==2.3.5 (from -r requirements.txt (line 1))
+#8 3.390   Downloading numpy-2.3.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+#8 3.690 Collecting pandas==2.2.3 (from -r requirements.txt (line 2))
+#8 3.713   Downloading pandas-2.2.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+#8 3.919 Collecting scikit-learn==1.8.0 (from -r requirements.txt (line 3))
+#8 3.950   Downloading scikit_learn-1.8.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+#8 4.022 Collecting joblib==1.5.3 (from -r requirements.txt (line 4))
+#8 4.051   Downloading joblib-1.5.3-py3-none-any.whl.metadata (5.5 kB)
+#8 4.164 Collecting fastapi==0.128.2 (from -r requirements.txt (line 5))
+#8 4.195   Downloading fastapi-0.128.2-py3-none-any.whl.metadata (30 kB)
+#8 4.267 Collecting uvicorn==0.48.0 (from -r requirements.txt (line 6))
+#8 4.307   Downloading uvicorn-0.48.0-py3-none-any.whl.metadata (6.7 kB)
+#8 4.364 Collecting opentelemetry-sdk==1.42.1 (from -r requirements.txt (line 7))
+#8 4.390   Downloading opentelemetry_sdk-1.42.1-py3-none-any.whl.metadata (1.7 kB)
+#8 4.455 Collecting opentelemetry-exporter-otlp-proto-http==1.42.1 (from -r requirements.txt (line 8))
+#8 4.477   Downloading opentelemetry_exporter_otlp_proto_http-1.42.1-py3-none-any.whl.metadata (2.4 kB)
+#8 4.543 Collecting python-dateutil>=2.8.2 (from pandas==2.2.3->-r requirements.txt (line 2))
+#8 4.569   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#8 4.651 Collecting pytz>=2020.1 (from pandas==2.2.3->-r requirements.txt (line 2))
+#8 4.673   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+#8 4.736 Collecting tzdata>=2022.7 (from pandas==2.2.3->-r requirements.txt (line 2))
+#8 4.759   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#8 5.047 Collecting scipy>=1.10.0 (from scikit-learn==1.8.0->-r requirements.txt (line 3))
+#8 5.080   Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+#8 5.148 Collecting threadpoolctl>=3.2.0 (from scikit-learn==1.8.0->-r requirements.txt (line 3))
+#8 5.185   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#8 5.266 Collecting starlette<0.51.0,>=0.40.0 (from fastapi==0.128.2->-r requirements.txt (line 5))
+#8 5.293   Downloading starlette-0.50.0-py3-none-any.whl.metadata (6.3 kB)
+#8 5.523 Collecting pydantic>=2.7.0 (from fastapi==0.128.2->-r requirements.txt (line 5))
+#8 5.551   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#8 5.621 Collecting typing-extensions>=4.8.0 (from fastapi==0.128.2->-r requirements.txt (line 5))
+#8 5.657   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 5.703 Collecting typing-inspection>=0.4.2 (from fastapi==0.128.2->-r requirements.txt (line 5))
+#8 5.731   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#8 5.785 Collecting annotated-doc>=0.0.2 (from fastapi==0.128.2->-r requirements.txt (line 5))
+#8 5.821   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#8 5.873 Collecting click>=7.0 (from uvicorn==0.48.0->-r requirements.txt (line 6))
+#8 5.911   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 5.947 Collecting h11>=0.8 (from uvicorn==0.48.0->-r requirements.txt (line 6))
+#8 5.976   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#8 6.031 Collecting opentelemetry-api==1.42.1 (from opentelemetry-sdk==1.42.1->-r requirements.txt (line 7))
+#8 6.059   Downloading opentelemetry_api-1.42.1-py3-none-any.whl.metadata (1.4 kB)
+#8 6.118 Collecting opentelemetry-semantic-conventions==0.63b1 (from opentelemetry-sdk==1.42.1->-r requirements.txt (line 7))
+#8 6.145   Downloading opentelemetry_semantic_conventions-0.63b1-py3-none-any.whl.metadata (2.4 kB)
+#8 6.217 Collecting googleapis-common-protos~=1.52 (from opentelemetry-exporter-otlp-proto-http==1.42.1->-r requirements.txt (line 8))
+#8 6.243   Downloading googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
+#8 6.290 Collecting opentelemetry-exporter-otlp-proto-common==1.42.1 (from opentelemetry-exporter-otlp-proto-http==1.42.1->-r requirements.txt (line 8))
+#8 6.312   Downloading opentelemetry_exporter_otlp_proto_common-1.42.1-py3-none-any.whl.metadata (1.8 kB)
+#8 6.362 Collecting opentelemetry-proto==1.42.1 (from opentelemetry-exporter-otlp-proto-http==1.42.1->-r requirements.txt (line 8))
+#8 6.387   Downloading opentelemetry_proto-1.42.1-py3-none-any.whl.metadata (2.3 kB)
+#8 6.444 Collecting requests~=2.7 (from opentelemetry-exporter-otlp-proto-http==1.42.1->-r requirements.txt (line 8))
+#8 6.472   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#8 6.813 Collecting protobuf<7.0,>=5.0 (from opentelemetry-proto==1.42.1->opentelemetry-exporter-otlp-proto-http==1.42.1->-r requirements.txt (line 8))
+#8 6.841   Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl.metadata (593 bytes)
+#8 7.112 Collecting charset_normalizer<4,>=2 (from requests~=2.7->opentelemetry-exporter-otlp-proto-http==1.42.1->-r requirements.txt (line 8))
+#8 7.142   Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#8 7.186 Collecting idna<4,>=2.5 (from requests~=2.7->opentelemetry-exporter-otlp-proto-http==1.42.1->-r requirements.txt (line 8))
+#8 7.221   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#8 7.281 Collecting urllib3<3,>=1.26 (from requests~=2.7->opentelemetry-exporter-otlp-proto-http==1.42.1->-r requirements.txt (line 8))
+#8 7.308   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#8 7.370 Collecting certifi>=2023.5.7 (from requests~=2.7->opentelemetry-exporter-otlp-proto-http==1.42.1->-r requirements.txt (line 8))
+#8 7.404   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#8 7.446 Collecting anyio<5,>=3.6.2 (from starlette<0.51.0,>=0.40.0->fastapi==0.128.2->-r requirements.txt (line 5))
+#8 7.473   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#8 7.520 Collecting annotated-types>=0.6.0 (from pydantic>=2.7.0->fastapi==0.128.2->-r requirements.txt (line 5))
+#8 7.545   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#8 8.821 Collecting pydantic-core==2.50.5 (from pydantic>=2.7.0->fastapi==0.128.2->-r requirements.txt (line 5))
+#8 8.846   Downloading pydantic_core-2.50.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#8 8.887 Downloading numpy-2.3.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+#8 10.46    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 10.6 MB/s  0:00:01
+#8 10.53 Downloading pandas-2.2.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.7 MB)
+#8 11.80    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.7/12.7 MB 10.2 MB/s  0:00:01
+#8 11.83 Downloading scikit_learn-1.8.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (8.9 MB)
+#8 12.71    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.9/8.9 MB 10.2 MB/s  0:00:00
+#8 12.74 Downloading joblib-1.5.3-py3-none-any.whl (309 kB)
+#8 12.80 Downloading fastapi-0.128.2-py3-none-any.whl (104 kB)
+#8 12.86 Downloading uvicorn-0.48.0-py3-none-any.whl (71 kB)
+#8 12.92 Downloading opentelemetry_sdk-1.42.1-py3-none-any.whl (170 kB)
+#8 12.98 Downloading opentelemetry_exporter_otlp_proto_http-1.42.1-py3-none-any.whl (21 kB)
+#8 13.02 Downloading opentelemetry_api-1.42.1-py3-none-any.whl (61 kB)
+#8 13.07 Downloading opentelemetry_exporter_otlp_proto_common-1.42.1-py3-none-any.whl (17 kB)
+#8 13.10 Downloading opentelemetry_proto-1.42.1-py3-none-any.whl (71 kB)
+#8 13.16 Downloading opentelemetry_semantic_conventions-0.63b1-py3-none-any.whl (203 kB)
+#8 13.22 Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+#8 13.28 Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl (323 kB)
+#8 13.35 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#8 13.40 Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (256 kB)
+#8 13.45 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#8 13.49 Downloading starlette-0.50.0-py3-none-any.whl (74 kB)
+#8 13.54 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 13.59 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#8 13.64 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#8 13.66 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#8 13.71 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 13.75 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 13.79 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#8 13.86 Downloading pydantic_core-2.50.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#8 14.12    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 10.1 MB/s  0:00:00
+#8 14.15 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#8 14.18 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#8 14.23 Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#8 14.31 Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+#8 18.02    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 9.6 MB/s  0:00:03
+#8 18.05 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#8 18.08 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 18.11 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#8 18.14 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#8 23.74 Installing collected packages: pytz, urllib3, tzdata, typing-extensions, threadpoolctl, protobuf, numpy, joblib, idna, h11, click, charset_normalizer, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, scipy, requests, python-dateutil, pydantic-core, opentelemetry-proto, opentelemetry-api, googleapis-common-protos, anyio, starlette, scikit-learn, pydantic, pandas, opentelemetry-semantic-conventions, opentelemetry-exporter-otlp-proto-common, opentelemetry-sdk, fastapi, opentelemetry-exporter-otlp-proto-http
+#8 45.10 
+#8 45.12 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 fastapi-0.128.2 googleapis-common-protos-1.76.0 h11-0.16.0 idna-3.20 joblib-1.5.3 numpy-2.3.5 opentelemetry-api-1.42.1 opentelemetry-exporter-otlp-proto-common-1.42.1 opentelemetry-exporter-otlp-proto-http-1.42.1 opentelemetry-proto-1.42.1 opentelemetry-sdk-1.42.1 opentelemetry-semantic-conventions-0.63b1 pandas-2.2.3 protobuf-6.33.6 pydantic-2.14.4 pydantic-core-2.50.5 python-dateutil-4.0.0 pytz-2026.6 requests-2.34.2 scikit-learn-1.8.0 scipy-1.18.1 starlette-0.50.0 threadpoolctl-3.8.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.48.0
+#8 45.12 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 45.12 
+#8 45.12 [notice] A new release of pip is available: 26.2.2 -> 26.3
+#8 45.12 [notice] To update, run: pip install --upgrade pip
+#8 DONE 57.7s
+
+#9 [5/6] COPY src/inference/*.py ./
+#9 DONE 0.2s
+
+#10 [6/6] COPY approved_model/ /model/
+#10 DONE 0.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 25.8s done
+#11 exporting manifest sha256:38de3352be1fb2501c838af8b041ed7a27ea64d5be5de7b15da80610cb5f884a 0.0s done
+#11 exporting config sha256:e12b3749ce79391c77d047b4396a8c5c25f8be0588747adf9b68716a8f1c5501 0.0s done
+#11 exporting attestation manifest sha256:5d052c414578176912982bbc9f18164dbccf8f39af15963221ab3ea14806b427 0.0s done
+#11 exporting manifest list sha256:e9a1e99e97f8db0077838fae47d60ab35ffc4f02bd5e322a5cb0dc755a21ac4c
+#11 exporting manifest list sha256:e9a1e99e97f8db0077838fae47d60ab35ffc4f02bd5e322a5cb0dc755a21ac4c 0.0s done
+#11 naming to docker.io/library/iris-inference:rc3-student-validation done
+#11 unpacking to docker.io/library/iris-inference:rc3-student-validation
+#11 unpacking to docker.io/library/iris-inference:rc3-student-validation 5.7s done
+#11 DONE 31.7s
+IMAGE: sha256:e9a1e99e97f8db0077838fae47d60ab35ffc4f02bd5e322a5cb0dc755a21ac4c
+PASS readiness: HTTP 200
+PASS health: HTTP 200
+PASS prediction: class 0
+PASS invalid input: HTTP 422
+PASS non-root user: UID 10001
+Docker smoke PASS
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:5001 (Press CTRL+C to quit)
+INFO:     172.17.0.1:55390 - "GET /readyz HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55392 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55398 - "POST /predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55408 - "POST /predict HTTP/1.1" 422 Unprocessable Content
+iris-student-validation-b2e288394b
+Test container removed

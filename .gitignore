@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+approved_model/
+.env
+.env.local
+student-results/
+cdktf.out/

@@ -1,0 +1,14 @@
+$schema: https://azuremlschemas.azureedge.net/latest/environment.schema.json
+name: train-env
+version: 2
+image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04:latest
+conda_file:
+  channels: [conda-forge]
+  dependencies:
+    - python=3.12
+    - pip
+    - pip:
+        - numpy==2.3.5
+        - pandas==2.2.3
+        - scikit-learn==1.8.0
+        - joblib==1.5.3

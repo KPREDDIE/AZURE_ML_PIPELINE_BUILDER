@@ -1,0 +1,39 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: iris-train-pipeline
+experiment_name: iris-classification
+
+settings:
+  default_compute: azureml:cpu-cluster
+  continue_on_step_failure: false
+
+inputs:
+  input_data:
+    type: uri_file
+    path: ../../data/sample.csv
+
+outputs:
+  approved_model:
+    type: uri_folder
+
+jobs:
+  prep_data:
+    type: command
+    component: ../components/prep/component.yml
+    inputs:
+      input_data: ${{parent.inputs.input_data}}
+
+  train_model:
+    type: command
+    component: ../components/train/component.yml
+    inputs:
+      training_data: ${{parent.jobs.prep_data.outputs.train_data}}
+
+  eval_model:
+    type: command
+    component: ../components/eval/component.yml
+    inputs:
+      model_input: ${{parent.jobs.train_model.outputs.model_output}}
+      test_data: ${{parent.jobs.prep_data.outputs.test_data}}
+    outputs:
+      approved_model: ${{parent.outputs.approved_model}}

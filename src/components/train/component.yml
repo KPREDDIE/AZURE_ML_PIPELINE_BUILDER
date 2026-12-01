@@ -1,0 +1,19 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+type: command
+name: train_iris_model
+display_name: Train Iris Model
+
+inputs:
+  training_data:
+    type: uri_folder
+
+outputs:
+  model_output:
+    type: uri_folder
+
+environment: azureml:train-env:2
+code: .
+command: >-
+  python train.py
+  --training_data ${{inputs.training_data}}
+  --model_output ${{outputs.model_output}}

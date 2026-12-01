@@ -1,0 +1,42 @@
+name: Train Azure ML Pipeline
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    environment: azure-lab
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Install Azure CLI ML extension
+        run: az extension add -n ml -y
+
+      - name: Set Azure ML defaults
+        run: |
+          az configure --defaults group=${{ secrets.AZURE_RESOURCE_GROUP }} workspace=${{ secrets.AZURE_ML_WORKSPACE }}
+
+      - name: Create training environment
+        run: az ml environment create --file environments/train-env.yml
+
+      - name: Submit pipeline
+        run: |
+          set -euo pipefail
+          job=$(az ml job create --file src/pipeline/pipeline.yml --query name -o tsv)
+          az ml job stream --name "$job"
+          test "$(az ml job show --name "$job" --query status -o tsv)" = Completed
+          az ml model create --name iris-model --version "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" --type custom_model --path "azureml://jobs/$job/outputs/approved_model/paths/"
