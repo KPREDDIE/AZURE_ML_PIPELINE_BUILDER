@@ -1,7 +1,7 @@
 $schema: https://azuremlschemas.azureedge.net/latest/environment.schema.json
 name: infer-env
-version: 2
-image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04:latest
+version: 3
+image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04:20261130.v1
 conda_file:
   channels: [conda-forge]
   dependencies:
@@ -12,6 +12,6 @@ conda_file:
         - pandas==2.2.3
         - scikit-learn==1.8.0
         - joblib==1.5.3
-        - azureml-inference-server-http
+        - azureml-inference-server-http==1.4.1
         - opentelemetry-sdk==1.42.1
         - opentelemetry-exporter-otlp-proto-http==1.42.1

@@ -15,7 +15,7 @@ outputs:
   evaluation_output:
     type: uri_folder
 
-environment: azureml:train-env:2
+environment: azureml:train-env:3
 code: .
 command: >-
   python eval.py
