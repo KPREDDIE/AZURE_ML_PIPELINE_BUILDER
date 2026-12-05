@@ -1,17 +1,17 @@
 # Azure ML Pipeline RC3 — student usage guide
 
-Start here after extracting the ZIP. This guide sits beside the original `README.md` at the scaffold root. The README remains the DevOps runbook. This is an Iris classification learning project, not a payments model or a production-certified platform.
+Start with the repository [README](README.md) for scope and quick start, then use this guide for the labs. The original runbook is kept as [docs/archive/RC3_README.md](docs/archive/RC3_README.md). This is an Iris classification learning project, not a payments model or a production-certified platform.
 
 ## Validation status — read first
 
 The original `docs/VALIDATION.md`, `docs/smoke.log` and `docs/docker-smoke.log` are preserved unchanged. They record three local tests passing in 14.93 seconds on Python 3.13.5, with 88.89% accuracy against an 85% acceptance threshold. These are historical results, not a new run on your computer.
 
-**Docker application build/run: PASS (2026-11-28). Cloud deployment: PENDING.** See [current Docker evidence](DOCKER_VALIDATION.md). Three smoke tests were rerun in Python 3.13.18 and passed in 29.94 seconds; model preparation passed with 88.89% accuracy. The application image built successfully, and live HTTP checks plus UID 10001 verification passed. The test container was removed. Original README and docs/VALIDATION.md retain their historical blocked status for traceability; this report supersedes that Docker status only.
-Local telemetry validation used a small OTLP HTTP receiver, not Azure Monitor or a deployed Collector. YAML parsing is not cloud schema validation. Azure ML, ACR, AKS, Azure Monitor, vulnerability scanning and dependency freshness remain unverified. Cloud YAML specifies Python 3.12; historical local testing and the Dockerfile target Python 3.13.
+**Docker application build/run: PASS (re-run on Python 3.12, 2026-12-05; first passed 2026-11-28 on 3.13). Cloud deployment: PENDING.** See [current Docker evidence](DOCKER_VALIDATION.md). Three smoke tests were rerun in Python 3.13.18 and passed in 29.94 seconds; model preparation passed with 88.89% accuracy. The application image built successfully, and live HTTP checks plus UID 10001 verification passed. The test container was removed. Original README and docs/VALIDATION.md retain their historical blocked status for traceability; this report supersedes that Docker status only.
+Local telemetry validation used a small OTLP HTTP receiver, not Azure Monitor or a deployed Collector. YAML parsing is not cloud schema validation. Azure ML, ACR, AKS, Azure Monitor, vulnerability scanning and dependency freshness remain unverified. Python 3.12 is used everywhere since 2026-12-05 (see [DOCKER_VALIDATION.md](DOCKER_VALIDATION.md)); earlier evidence was recorded on 3.13.
 
 ## 1. Choose your environment
 
-Use Python 3.13 with virtual-environment support, network access to install the pinned dependencies, and Bash for the third smoke test. Do not substitute Python 3.12 and assume the recorded results apply. No Azure account is needed for the local lessons.
+Use Python 3.12 with virtual-environment support, network access to install the pinned dependencies, and Bash for the third smoke test. The Dockerfile, the Azure environment YAML and this guide all target Python 3.12; results recorded on 3.13 are historical. No Azure account is needed for the local lessons.
 
 ### Windows with WSL 2 — recommended on this workstation
 
@@ -32,27 +32,27 @@ Open a terminal in the extracted scaffold root (the folder containing `requireme
 
 ```bash
 pwd
-python3.13 --version
+python3.12 --version
 bash --version
-python3.13 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 python -m pip check
 mkdir -p student-results
 ```
 
-If `python3.13` or venv support is missing, install an approved Python 3.13 distribution with venv support first; your Ubuntu release's default Python may differ. Do not modify system Python or use sudo pip. Keep the pinned requirements for this lab.
+If `python3.12` or venv support is missing, install an approved Python 3.12 distribution with venv support first; your Ubuntu release's default Python may differ. Do not modify system Python or use sudo pip. Keep the pinned requirements for this lab.
 
 ### Native Windows alternative
 
-Install Python 3.13 and Git for Windows. The third test calls `bash -n` through Python, so native Windows Python needs a working Windows Bash executable on PATH, such as Git for Windows Bash. Merely installing WSL does not guarantee that this subprocess will work correctly. Prefer the complete WSL route above if uncertain.
+Install Python 3.12 and Git for Windows. The third test calls `bash -n` through Python, so native Windows Python needs a working Windows Bash executable on PATH, such as Git for Windows Bash. Merely installing WSL does not guarantee that this subprocess will work correctly. Prefer the complete WSL route above if uncertain.
 
 In PowerShell at the scaffold root:
 
 ```powershell
-py -3.13 --version
+py -3.12 --version
 bash --version
-py -3.13 -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m pip check
 New-Item -ItemType Directory -Force student-results
@@ -100,9 +100,9 @@ Expected summary: `3 passed`; duration can differ. Record your date, OS, Python 
 
 ## 4. Docker lesson — validated here; reproduce on your machine
 
-Use Linux containers. On Ubuntu WSL with Docker integration, you can run `bash scripts/validate_with_docker.sh` from the scaffold root. This helper uses a Python 3.13 container for dependencies, the three tests and model preparation, then Ubuntu's Python 3 standard library for Docker orchestration. It writes new logs to student-results. It replaces any previous approved_model directory. The helper assembles the commands executed during validation; its Bash syntax was checked, but the wrapper itself was not rerun end-to-end. No system Python installation is needed beyond Ubuntu's existing Python 3.
+Use Linux containers. On Ubuntu WSL with Docker integration, you can run `bash scripts/validate_with_docker.sh` from the scaffold root. This helper uses a Python 3.12 container for dependencies, the three tests and model preparation, then Ubuntu's Python 3 standard library for Docker orchestration. It writes new logs to student-results. It replaces any previous approved_model directory. The helper assembles the commands executed during validation; it was run end to end on 2026-12-05 (see DOCKER_VALIDATION.md). No system Python installation is needed beyond Ubuntu's existing Python 3.
 
-Alternatively, with a working Python 3.13 environment, use the original workflow below. First verify both client and server are reachable:
+Alternatively, with a working Python 3.12 environment, use the original workflow below. First verify both client and server are reachable:
 
 ```bash
 docker version
@@ -155,7 +155,7 @@ References: [Azure ML job CLI](https://learn.microsoft.com/en-us/cli/azure/ml/jo
 
 | Symptom | Action |
 |---|---|
-| Python missing or Microsoft Store alias opens | Use installed Python 3.13; on Windows use `py -3.13`; inside WSL use Linux `python3.13` |
+| Python missing or Microsoft Store alias opens | Use installed Python 3.12; on Windows use `py -3.12`; inside WSL use Linux `python3.12` |
 | venv creation fails | Install matching venv support; create a new environment in a writable folder |
 | Dependency installation fails | Check proxy/network and Python version; retain the error log; do not silently unpin packages |
 | Third smoke test cannot find Bash | Run the entire setup/test sequence inside Ubuntu WSL, or configure native Git Bash for native Windows Python |

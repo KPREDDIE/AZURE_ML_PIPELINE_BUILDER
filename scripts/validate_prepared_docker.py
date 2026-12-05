@@ -1,9 +1,11 @@
-"""Validate Docker using a model already prepared with Python 3.13.
+"""Validate Docker using a model already prepared with the Python version in the Dockerfile (3.12).
 
 Uses only the standard library, so Ubuntu's Python can orchestrate Docker.
 Model preparation and local tests are recorded separately.
 """
 import json
+import os
+import shlex
 import subprocess
 import time
 import urllib.error
@@ -32,7 +34,8 @@ def main():
     print(docker('version'), flush=True)
     tag = 'iris-inference:rc3-student-validation'
     name = 'iris-student-validation-' + uuid.uuid4().hex[:10]
-    subprocess.run(['docker', 'build', '-t', tag, '.'], cwd=ROOT, check=True)
+    build_extra = shlex.split(os.environ.get('DOCKER_BUILD_EXTRA', ''))  # proxy/CA options, see validate_with_docker.sh
+    subprocess.run(['docker', 'build', *build_extra, '-t', tag, '.'], cwd=ROOT, check=True)
     print('IMAGE:', docker('image', 'inspect', tag, '--format', '{{.Id}}'), flush=True)
     try:
         docker('run', '-d', '--name', name, '-p', '127.0.0.1::5001', tag)
@@ -64,7 +67,7 @@ def main():
         print('Docker smoke PASS', flush=True)
     finally:
         subprocess.run(['docker', 'logs', name], check=False)
-        subprocess.run(['docker', 'rm', '-f', name], check=True)
+        subprocess.run(['docker', 'rm', '-f', name], check=False)  # must not mask the original error
         print('Test container removed', flush=True)
 
 

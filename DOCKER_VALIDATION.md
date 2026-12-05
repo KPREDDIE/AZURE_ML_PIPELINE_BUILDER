@@ -1,4 +1,23 @@
-# RC3 student edition — Docker validation passed
+# Docker validation
+
+## Re-validation on Python 3.12 — 2026-12-05 (current)
+
+Python, the Dockerfile and the Azure environment YAML were aligned on **3.12** (previously Docker used 3.13 and Azure used 3.12). The full helper `bash scripts/validate_with_docker.sh` was run end to end on Linux with Docker Engine 29.9.3 (not WSL), through a proxy using `DOCKER_RUN_EXTRA` / `DOCKER_BUILD_EXTRA`.
+
+| Check | Result |
+|---|---|
+| Python in the test container | 3.12.16 |
+| Three smoke tests | PASS - 3 passed in 10.80s |
+| Evaluation gate | PASS - accuracy 0.8889 against 0.85 |
+| Image build, readiness, health, prediction, invalid input (422), UID 10001, container removal | PASS |
+| Helper script run unmodified behind a TLS-intercepting proxy | FAILED (pip `CERTIFICATE_VERIFY_FAILED`); the proxy/CA options now exist to handle this |
+| Local OTLP trace receipt | PASS in the in-process pytest only; not checked from the running container |
+| `scripts/docker_smoke.py` (the `make docker-smoke` path) | NOT RUN: it needs scikit-learn on the host Python |
+| Azure ML, ACR, AKS, Azure Monitor, vulnerability scanning | NOT RUN |
+
+Logs: [preparation](docs/evidence-2026-12-05-preparation.log), [Docker smoke](docs/evidence-2026-12-05-smoke.log). Timing differs from the 2026-11-28 run because the machines differ.
+
+## Original validation — 2026-11-28 on Python 3.13 (historical)
 
 Validation date: November 28, 2026 (America/Phoenix). Original RC3 source files and historical evidence are preserved unchanged. This report supersedes their Docker-blocked status; it does not change their historical contents.
 

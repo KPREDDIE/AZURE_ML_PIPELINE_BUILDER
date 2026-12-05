@@ -25,12 +25,12 @@ python3 --version
 bash scripts/validate_with_docker.sh
 ```
 
-Use a writable checkout, preferably under your Linux home folder. Enable Docker Desktop's Ubuntu integration and Linux containers. `docker version` must show a reachable server. The helper uses Python 3.13 inside a temporary container for dependency installation, tests and preparation; Ubuntu's Python 3 standard library orchestrates Docker. No host Python 3.13 installation is needed. It replaces `approved_model/` and writes logs to `student-results/`.
+Use a writable checkout, preferably under your Linux home folder. Enable Docker Desktop's Ubuntu integration and Linux containers. `docker version` must show a reachable server. The helper uses Python 3.12 inside a temporary container for dependency installation, tests and preparation; Ubuntu's Python 3 standard library orchestrates Docker. No host Python installation beyond Python 3 is needed. It replaces `approved_model/` and writes logs to `student-results/`.
 
-### Linux with Python 3.13 installed locally
+### Linux with Python 3.12 installed locally
 
 ```bash
-python3.13 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 python -m pip check
@@ -38,16 +38,16 @@ python -m pytest -q -s tests
 python scripts/docker_smoke.py
 ```
 
-Use an approved Python 3.13 installation with venv support. Do not modify system Python or use sudo pip. The original Docker smoke script prepares the model on the host, so it needs those ML dependencies. The WSL helper avoids that host installation.
+Use an approved Python 3.12 installation with venv support. Do not modify system Python or use sudo pip. The original Docker smoke script prepares the model on the host, so it needs those ML dependencies. The WSL helper avoids that host installation.
 
 ### Native Windows alternative
 
-Install Python 3.13 and a native Bash executable on PATH, such as Git for Windows Bash. Test 3 invokes `bash -n`; WSL installation alone does not guarantee this works from Windows Python.
+Install Python 3.12 and a native Bash executable on PATH, such as Git for Windows Bash. Test 3 invokes `bash -n`; WSL installation alone does not guarantee this works from Windows Python.
 
 ```powershell
 git clone https://github.com/KPREDDIE/AZURE_ML_PIPELINE_BUILDER.git
 Set-Location AZURE_ML_PIPELINE_BUILDER
-py -3.13 -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 bash --version
 .\.venv\Scripts\python.exe -m pytest -q -s tests
@@ -80,7 +80,7 @@ Record commit, runtime, image ID, exit status and date. The Docker check adds ac
 
 ## 3. Build and serve manually
 
-From a Python 3.13 environment with requirements installed:
+From a Python 3.12 environment with requirements installed:
 
 ```bash
 python scripts/prepare_model.py
